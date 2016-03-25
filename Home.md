@@ -8,7 +8,7 @@ In order for a kernel implementation to be valid, meaning that there exists some
 
 The above expression is offered by `Kernel<T>` implementations via the `Compute` method. But implementations also offer method `ComputeSum` which calculates weighted sums of kernel evaluations:
 
-![representer form](http://s18.postimg.org/v8bfb6ov9/Representer_form.png)
+![representer form](http://s17.postimg.org/z35t29d4b/Representer_form.png)
 
 The above 'representer form' is what typically all kernel methods arrive to after training. In theory, it could be computed calling the `Compute` method then scaling and summing the results, but for many kernels there can be lots of savings computing the 'representer form' directly. The c<sub>i</sub> and x<sub>i</sub> components of the formula are registered in the kernel using the `AddComponent` method. 
 
