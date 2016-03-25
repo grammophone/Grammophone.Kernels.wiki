@@ -6,11 +6,11 @@ The abstract base class `Kernel<T>` expresses the definition of a kernel, where 
 
 In order for a kernel implementation to be valid, meaning that there exists some function φ to express the kernel in the above dot product form, it has to be positive definite, i.e. to fulfill the Mercer's condition. The included implementations of `Kernel<T>` and their supported combinations all comply to this condition. For any new derivation of `Kernel<T>`, it is the developer's duty to fulfill the condition.
 
-The above expression is offered by `Kernel<T>` implementations via the `Compute` method. But implementations also offer method `ComputeSum` which calculate weighted sums of kernel computations:
+The above expression is offered by `Kernel<T>` implementations via the `Compute` method. But implementations also offer method `ComputeSum` which calculates weighted sums of kernel evaluations:
 
 ![representer form](http://s18.postimg.org/v8bfb6ov9/Representer_form.png)
 
-The above 'representer form' is what typically all kernel methods arrive to. In theory, it could be computer via `Compute` method then scaling and summing the results, but for many kernels there can be lots of savings computing the 'representer form' directly. The c<sub>i</sub> and x<sub>i</sub> components of the formula are registered in the kernel using the `AddComponent` method. 
+The above 'representer form' is what typically all kernel methods arrive to after training. In theory, it could be computed calling the `Compute` method then scaling and summing the results, but for many kernels there can be lots of savings computing the 'representer form' directly. The c<sub>i</sub> and x<sub>i</sub> components of the formula are registered in the kernel using the `AddComponent` method. 
 
 The included kernels are:
 * `LinearKernel` and `SparseLinearKernel`: Linear kernels for dense and sparse vectors respectively.
