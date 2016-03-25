@@ -10,7 +10,11 @@ The above expression is offered by `Kernel<T>` implementations via the `Compute`
 
 ![representer form](http://s17.postimg.org/z35t29d4b/Representer_form.png)
 
-The above 'representer form' is what typically all kernel methods arrive to after training. In theory, it could be computed calling the `Compute` method then scaling and summing the results, but for many kernels there can be lots of savings computing the 'representer form' directly. The c<sub>i</sub> and x<sub>i</sub> components of the formula are registered in the kernel using the `AddComponent` method. 
+The above 'representer form' is what typically all kernel methods arrive to after training. In theory, it could be computed calling the `Compute` method then scaling and summing the results, but for many kernels there can be lots of savings computing the 'representer form' directly. The c<sub>i</sub> and x<sub>i</sub> components of the formula are registered in the kernel using the `AddComponent` method. These components are the training state of the kernel method that uses the kernel. In order to save and load this state, use standard .NET serialization on the kernel.
+
+The hierarchy of the included kernels follows
+
+![Kernels hierarchy](http://s24.postimg.org/bgiut5pmt/Kernels_hierarchy.png)
 
 The included kernels are:
 * `LinearKernel` and `SparseLinearKernel`: Linear kernels for dense and sparse vectors respectively.
