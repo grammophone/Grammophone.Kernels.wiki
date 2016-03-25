@@ -6,7 +6,16 @@ The abstract base class `Kernel<T>` expresses the definition of a kernel, where 
 
 In order for a kernel implementation to be valid, meaning that there exists some function φ to express the kernel in the above dot product form, it has to be positive definite, i.e. to fulfill the Mercer's condition. The included implementations of `Kernel<T>` and their supported combinations all comply to this condition. For any new derivation of `Kernel<T>`, it is the developer's duty to fulfill the condition.
 
+The above expression is offered by `Kernel<T>` implementations via the `Compute` method. But implementations also offer method `ComputeSum` which calculate weighted sums of kernel computations:
+
+![representer form](http://s18.postimg.org/v8bfb6ov9/Representer_form.png)
+
+The above 'representer form' is what typically all kernel methods arrive to. In theory, it could be computer via `Compute` method then scaling and summing the results, but for many kernels there can be lots of savings computing the 'representer form' directly. The c<sub>i</sub> and x<sub>i</sub> components of the formula are registered in the kernel using the `AddComponent` method. 
+
 The included kernels are:
 * `LinearKernel` and `SparseLinearKernel`: Linear kernels for dense and sparse vectors respectively.
 * `RbfKernel` and `SparseRbfKernel`: Gaussian kernels for dense and sparse vectors respectively.
 * `StringKernel<C>`: Kernel for generic strings where 'characters' can be of any type `C`. It is an implementation of the 'all-substrings kernel' as introduced by [Vishwanathan and Smola (2004)](http://www.stat.purdue.edu/~vishy/papers/VisSmo04.pdf). Note that in order to preserve its linear performance O(n) where n is the length of strings passed in a method, the `HashCode` and `Equals` implementations of type `C` must have O(1) performance.
+* `ScaledKernel<T>`: Produces a kernel by scaling it with a value which must be positive to preserve the positive-definiteness.
+* `OffsetKernel<T>`: Produces a kernel by adding to it with a value which must be positive to preserve the positive-definiteness.
+* `SumKernel<T>`: Produces a kernel from a sum of other `Kernel<T>` implementations.
