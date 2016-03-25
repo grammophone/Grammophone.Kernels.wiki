@@ -2,7 +2,7 @@ This .NET library is used to provide kernels for kernel methods found in machine
 
 The abstract base class `Kernel<T>` expresses the definition of a kernel, where x<sub>1</sub> and x<sub>2</sub> are of type `T` and φ is some function, possibly unknown, which maps items of type `T` to a vector of finite or infinite dimensions:
 
-![Kernel definition](http://s12.postimg.org/n0dxz10yl/Kernel_definition.png)
+![Kernel definition](http://postimg.org/image/z35t29d4b/)
 
 In order for a kernel implementation to be valid, meaning that there exists some function φ to express the kernel in the above dot product form, it has to be positive definite, i.e. to fulfill the Mercer's condition. The included implementations of `Kernel<T>` and their supported combinations all comply to this condition. For any new derivation of `Kernel<T>`, it is the developer's duty to fulfill the condition.
 
