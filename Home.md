@@ -12,7 +12,7 @@ The above expression is offered by `Kernel<T>` implementations via the `Compute`
 
 The above 'representer form' is what typically all kernel methods arrive to after training. In theory, it could be computed calling the `Compute` method then scaling and summing the results, but for many kernels there can be lots of savings computing the 'representer form' directly. The c<sub>i</sub> and x<sub>i</sub> components of the formula are registered in the kernel using the `AddComponent` method. These components are the training state of the kernel method that uses the kernel. In order to save and load this state, use standard .NET serialization on the kernel.
 
-The hierarchy of the included kernels follows
+The hierarchy of the included kernels follows:
 
 ![Kernels hierarchy](http://s24.postimg.org/bgiut5pmt/Kernels_hierarchy.png)
 
@@ -23,4 +23,9 @@ The included kernels are:
 * `ScaledKernel<T>`: Produces a kernel by scaling it with a value which must be positive to preserve the positive-definiteness.
 * `OffsetKernel<T>`: Produces a kernel by adding to it with a value which must be positive to preserve the positive-definiteness.
 * `SumKernel<T>`: Produces a kernel from a sum of other `Kernel<T>` implementations.
-* `GaussianKernel<T>`: Takes as input an arbitrary `Kernel<T>` and 'gaussianizes' it. It is a generalization of `RbfKernel` and `SparseRbfKernel`, which can be seen as `GaussianKernel<LinearKernel> and GaussianKernel<SparseLinearKernel> respectively.
+* `GaussianKernel<T>`: Takes as input an arbitrary `Kernel<T>` and 'gaussianizes' it. It is a generalization of `RbfKernel` and `SparseRbfKernel`, which can be seen as `GaussianKernel<LinearKernel>` and `GaussianKernel<SparseLinearKernel>` respectively.
+* `MappingKernel<T, S>`: Produces a `Kernel<T>` implementation by mapping instances of `T` to instances of `S` and delegating them to a `Kernel<S>` implementation.
+
+This project depends on the following projects, which must reside in a sibling directory:
+* [Gramma.Vector](https://github.com/grammophone/Gramma.Vector)
+* [Gramma.Indexing](https://github.com/grammophone/Gramma.Indexing)
