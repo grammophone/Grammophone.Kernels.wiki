@@ -23,3 +23,4 @@ The included kernels are:
 * `ScaledKernel<T>`: Produces a kernel by scaling it with a value which must be positive to preserve the positive-definiteness.
 * `OffsetKernel<T>`: Produces a kernel by adding to it with a value which must be positive to preserve the positive-definiteness.
 * `SumKernel<T>`: Produces a kernel from a sum of other `Kernel<T>` implementations.
+* `GaussianKernel<T>`: Takes as input an arbitrary `Kernel<T>` and 'gaussianizes' it. It is a generalization of `RbfKernel` and `SparseRbfKernel`, which can be seen as `GaussianKernel<LinearKernel> and GaussianKernel<SparseLinearKernel> respectively.
