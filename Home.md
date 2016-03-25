@@ -8,7 +8,7 @@ In order for a kernel implementation to be valid, meaning that there exists some
 
 The above expression is offered by `Kernel<T>` implementations via the `Compute` method. But implementations also offer method `ComputeSum` which calculates weighted sums of kernel evaluations:
 
-![representer form](http://s17.postimg.org/z35t29d4b/Representer_form.png)
+![representer form](http://postimg.org/image/v8bfb6ov9/)
 
 The above 'representer form' is what typically all kernel methods arrive to after training. In theory, it could be computed calling the `Compute` method then scaling and summing the results, but for many kernels there can be lots of savings computing the 'representer form' directly. The c<sub>i</sub> and x<sub>i</sub> components of the formula are registered in the kernel using the `AddComponent` method. These components are the training state of the kernel method that uses the kernel. In order to save and load this state, use standard .NET serialization on the kernel.
 
@@ -26,6 +26,6 @@ The included kernels are:
 * `GaussianKernel<T>`: Takes as input an arbitrary `Kernel<T>` and 'gaussianizes' it. It is a generalization of `RbfKernel` and `SparseRbfKernel`, which can be seen as `GaussianKernel<LinearKernel>` and `GaussianKernel<SparseLinearKernel>` respectively.
 * `MappingKernel<T, S>`: Produces a `Kernel<T>` implementation by mapping instances of `T` to instances of `S` and delegating them to a `Kernel<S>` implementation.
 
-This project depends on the following projects, which must reside in a sibling directory:
+This project depends on the following projects, which must reside in sibling directories:
 * [Gramma.Vector](https://github.com/grammophone/Gramma.Vector)
 * [Gramma.Indexing](https://github.com/grammophone/Gramma.Indexing)
