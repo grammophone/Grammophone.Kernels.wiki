@@ -9,3 +9,4 @@ In order for a kernel implementation to be valid, meaning that there exists some
 The included kernels are:
 * `LinearKernel` and `SparseLinearKernel`: Linear kernels for dense and sparse vectors respectively.
 * `RbfKernel` and `SparseRbfKernel`: Gaussian kernels for dense and sparse vectors respectively.
+* `StringKernel<C>`: Kernel for generic strings where 'characters' can be of any type `C`. It is an implementation of the 'all-substrings kernel' as introduced by [Vishwanathan and Smola (2004)](http://www.stat.purdue.edu/~vishy/papers/VisSmo04.pdf). Note that in order to preserve its linear performance O(n) where n is the length of strings passed in a method, the `HashCode` and `Equals` implementations of type `C` must have O(1) performance.
